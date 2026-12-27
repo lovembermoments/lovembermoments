@@ -231,6 +231,136 @@ a:hover {
     justify-content: center;
 }
 
+.contact-panel {
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+    border: 1px solid rgba(var(--brand-primary-rgb), 0.16);
+    border-radius: 28px;
+    box-shadow: 0 22px 55px rgba(var(--brand-dark-rgb), 0.08);
+}
+
+.contact-heading {
+    max-width: 760px;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.contact-heading p {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.contact-info-grid {
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.contact-info-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 100%;
+    min-height: 118px;
+    padding: 1.25rem;
+    overflow: hidden;
+    border: 1px solid rgba(var(--brand-primary-rgb), 0.35);
+    border-radius: 18px;
+    background: #fff;
+    color: var(--brand-text);
+    text-decoration: none;
+    box-shadow: 0 10px 26px rgba(var(--brand-dark-rgb), 0.05);
+}
+
+a.contact-info-card:hover {
+    color: var(--brand-text);
+    border-color: var(--bs-primary);
+    transform: translateY(-3px);
+}
+
+.contact-info-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(var(--brand-primary-rgb), 0.12);
+    color: var(--bs-primary);
+    font-size: 1.25rem;
+}
+
+.contact-info-card div {
+    min-width: 0;
+}
+
+.contact-info-card h4 {
+    margin-bottom: 0.35rem;
+    font-size: 1.15rem;
+}
+
+.contact-info-card p {
+    margin: 0;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.contact-response-card,
+.contact-map {
+    height: 100%;
+    min-height: 430px;
+    border: 1px solid rgba(var(--brand-primary-rgb), 0.35);
+    border-radius: 22px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.contact-response-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.contact-response-card h3 {
+    margin-bottom: 1rem;
+}
+
+.contact-response-card > p {
+    line-height: 1.75;
+}
+
+.contact-benefits {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0 0 1.75rem;
+    padding: 0;
+    list-style: none;
+}
+
+.contact-benefits li {
+    font-weight: 600;
+}
+
+.contact-benefits i {
+    margin-right: 0.65rem;
+    color: var(--bs-primary);
+}
+
+.contact-response-card .contact-action-buttons {
+    margin-top: auto;
+}
+
+.contact-map {
+    position: relative;
+    background: rgba(var(--brand-primary-rgb), 0.08);
+}
+
+.contact-map iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 430px;
+    border: 0;
+}
+
 .img-border-radius {
     border-radius: 50% 20% / 10% 40%;
 }
@@ -1420,6 +1550,30 @@ a:hover {
 
 
 /*** Events Start ***/
+.events {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.events::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: url("../img/abstract-gold-fluid-wave-background-free-vector.jpg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.events > .container {
+    position: relative;
+    z-index: 1;
+}
+
 .events .events-item {
     width: 100%;
     height: 100%;
@@ -1512,6 +1666,33 @@ a:hover {
 
 
 /*** Blog Start ***/
+.blog,
+.team {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.blog::before,
+.team::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: url("../img/camera-gorgeous-trendy-multicolor-repeating-pattern-illustration-background-vector.jpg");
+    background-position: top left;
+    background-repeat: repeat;
+    background-size: 240px 240px;
+    opacity: 0.12;
+    pointer-events: none;
+}
+
+.blog > .container,
+.team > .container {
+    position: relative;
+    z-index: 1;
+}
+
 .blog .blog-item {
     height: 100%;
     display: flex;
@@ -2316,28 +2497,40 @@ a:hover {
     .nav-contact {
         width: 100%;
         margin: 0;
-        flex-direction: column;
-        align-items: flex-start !important;
-        gap: 0.8rem;
+        flex-direction: row;
+        align-items: center !important;
+        gap: 0.7rem;
     }
 
     .nav-actions {
         width: 100%;
-        margin: 1rem 0 0 !important;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.9rem;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 44px;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 0.8rem 0 0 !important;
+        padding-top: 0.8rem;
+        border-top: 1px solid rgba(var(--brand-primary-rgb), 0.18);
     }
 
     .nav-contact-icon {
-        width: auto;
-        height: auto;
+        flex: 0 0 42px;
+        width: 42px;
+        height: 42px;
+    }
+
+    .nav-contact-icon .fa-2x {
+        font-size: 1.45rem;
+    }
+
+    .nav-contact-badge {
+        display: none;
     }
 
     .nav-contact-copy {
-        width: 100%;
-        padding: 0.85rem 0 0 !important;
-        border-top: 1px solid rgba(var(--brand-primary-rgb), 0.18);
+        width: auto;
+        padding: 0 !important;
+        border-top: 0;
         border-right: 0 !important;
         min-width: 0;
     }
@@ -2347,7 +2540,7 @@ a:hover {
     }
 
     .navbar .btn-search {
-        margin-top: 0;
+        margin: 0;
     }
 }
 
@@ -2361,6 +2554,136 @@ a:hover {
 @media (max-width: 767.98px) {
     body {
         overflow-x: hidden;
+    }
+
+    .contact-section {
+        padding-top: 2rem !important;
+        padding-bottom: 2rem !important;
+    }
+
+    .contact-section > .container {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    .contact-panel {
+        padding: 1.25rem;
+        border-radius: 22px;
+    }
+
+    .contact-heading {
+        margin-bottom: 1.75rem;
+    }
+
+    .contact-heading .display-3 {
+        font-size: clamp(2rem, 10vw, 2.75rem);
+    }
+
+    .contact-heading p {
+        font-size: 0.95rem;
+        line-height: 1.65;
+    }
+
+    .contact-info-card {
+        min-height: 96px;
+        padding: 1rem;
+    }
+
+    .contact-info-icon {
+        flex-basis: 42px;
+        width: 42px;
+        height: 42px;
+    }
+
+    .contact-response-card,
+    .contact-map,
+    .contact-map iframe {
+        min-height: 360px;
+    }
+
+    .contact-response-card {
+        padding: 1.25rem;
+    }
+
+    .contact-action-buttons {
+        display: grid;
+        grid-template-columns: 1fr;
+        width: 100%;
+        gap: 0.75rem;
+    }
+
+    .contact-action-buttons .btn {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .navbar .navbar-collapse {
+        margin-top: 0.75rem;
+        padding: 0.75rem 0.9rem 0.9rem;
+        border-radius: 20px;
+    }
+
+    .navbar .navbar-nav {
+        align-items: stretch;
+    }
+
+    .navbar .navbar-nav .nav-link,
+    .navbar .dropdown-item {
+        padding: 0.55rem 0;
+        text-align: center;
+    }
+
+    .nav-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 40px;
+        align-items: center;
+        gap: 0.65rem;
+        margin-top: 0.65rem !important;
+        padding-top: 0.75rem;
+        border-top: 1px solid rgba(var(--brand-primary-rgb), 0.18);
+    }
+
+    .nav-contact {
+        flex-direction: row;
+        align-items: center !important;
+        gap: 0.6rem;
+        min-width: 0;
+    }
+
+    .nav-contact-icon {
+        flex: 0 0 38px;
+        width: 38px;
+        height: 38px;
+    }
+
+    .nav-contact-icon .fa-2x {
+        font-size: 1.35rem;
+    }
+
+    .nav-contact-copy {
+        width: auto;
+        min-width: 0;
+        padding: 0 !important;
+        border: 0 !important;
+        gap: 0.1rem;
+    }
+
+    .nav-contact-label {
+        font-size: 0.78rem;
+        line-height: 1.2;
+    }
+
+    .nav-contact-number {
+        display: block;
+        overflow-wrap: anywhere;
+        font-size: 0.86rem;
+        line-height: 1.25;
+    }
+
+    .navbar .btn-search {
+        width: 40px;
+        height: 40px;
+        margin: 0;
     }
 
     .back-to-top {
