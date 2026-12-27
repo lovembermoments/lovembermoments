@@ -653,7 +653,24 @@ a:hover {
 
 /*** service Start ***/
 .service {
+    position: relative;
+    overflow: hidden;
     background: linear-gradient(rgba(var(--brand-primary-rgb), 0.05), rgba(var(--brand-primary-rgb), 0.18));
+}
+
+.service::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url(../img/logo-lovember.png) center center / min(760px, 75%) auto no-repeat;
+    opacity: 0.2;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.service > .container {
+    position: relative;
+    z-index: 1;
 }
 
 .service .service-item {
@@ -1217,7 +1234,24 @@ a:hover {
 
 /*** Programs Start ***/
 .program {
+    position: relative;
+    overflow: hidden;
     background: linear-gradient(rgba(var(--brand-primary-rgb), 0.1), rgba(var(--brand-light-rgb), 0.45));
+}
+
+.program::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url(../img/logo-lovember.png) center center / min(760px, 75%) auto no-repeat;
+    opacity: 0.2;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.program > .container {
+    position: relative;
+    z-index: 1;
 }
 
 .program .row > div {
@@ -1726,20 +1760,32 @@ a:hover {
     pointer-events: none;
 }
 
-.testimonial > .container {
+.testimonial::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: url(../img/lovember.png) center center / min(760px, 85%) auto no-repeat;
+    opacity: 0.2;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.testimonial > .container,
+.testimonial > .testimonial-carousel {
     position: relative;
     z-index: 1;
 }
 
 .testimonial .testimonial-carousel {
     position: relative;
+    width: 100%;
 }
 
 .testimonial-item-quote-mark {
     top: 1rem;
     right: 1rem;
     pointer-events: none;
-    opacity: 0.8;
+    opacity: 0.9;
 }
 
 .testimonial-item-copy {
